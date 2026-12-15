@@ -5,9 +5,25 @@ title: Lu Bo's Home Page
 
 <section class="profile-hero">
   <div class="profile-hero__info">
-    <h1 class="profile-hero__name">Bo Lu (陆波)</h1>
-    <p class="profile-hero__role">Full Professor · Robotics and Micro-system Center, Soochow University</p>
-    <p class="profile-hero__tagline">Roboticist, Researcher, and Explorer</p>
+    <div class="profile-banner">
+      <div class="profile-name-box">
+        <span class="profile-name-dot" aria-hidden="true"></span>
+        <h1 class="profile-hero__name">Bo Lu <span class="profile-name-cn">陆波</span></h1>
+      </div>
+
+      <div class="profile-role-row">
+        <span class="profile-title-badge">Full Professor</span>
+        <span class="profile-affil-box">Robotics and Micro-system Center, Soochow University</span>
+      </div>
+
+      <div class="profile-tagline-row" aria-label="Identity">
+        <span class="tagline-chip">Roboticist</span>
+        <span class="tagline-sep" aria-hidden="true">·</span>
+        <span class="tagline-chip">Researcher</span>
+        <span class="tagline-sep" aria-hidden="true">·</span>
+        <span class="tagline-chip">Explorer</span>
+      </div>
+    </div>
 
     <div class="profile-hero__bio">
       <p>
