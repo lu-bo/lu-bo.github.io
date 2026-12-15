@@ -9,309 +9,368 @@
  *                /\___/
  *                \/__/
  *
- * Designed, built, and released under MIT license by @mdo. Learn more at
- * https://github.com/poole/hyde.
+ * Designed, built, and released under MIT license by @mdo.
+ * Customized for Bo Lu's Academic Homepage.
  */
 
-
 /*
- * Contents
- *
- * Global resets
- * Sidebar
- * Container
- * Reverse layout
- * Themes
- */
-
-
-/*
- * Global resets
- *
- * Update the foundational and global aspects of the page.
+ * Global typography & color palette
  */
 
 html {
-  font-family: 'EB Garamond', serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 15.5px;
+  line-height: 1.68;
 }
+
 @media (min-width: 48rem) {
   html {
     font-size: 16px;
   }
 }
-@media (min-width: 64rem) {
-  html {
-    font-size: 16px;
-  }
+
+body {
+  color: #334155;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
 }
-@media (min-width: 80rem) {
-  html {
-    font-size: 16px;
-  }
+
+a {
+  color: #0284c7;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+a:hover,
+a:focus {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  color: #0f172a;
+  letter-spacing: -0.015em;
 }
 
 /*
- * Sidebar
- *
- * Flexible banner for housing site name, intro, and "footer" content. Starts
- * out above content in mobile and later moves to the side with wider viewports.
+ * Sidebar (balanced width + dynamic tech background)
  */
 
 .sidebar {
   position: relative;
   overflow: hidden;
   text-align: center;
-  padding: 2rem 2rem 2rem 2rem;
-  color: rgba(255,255,255,.65);
+  padding: 2rem 1.75rem;
+  color: rgba(226, 232, 240, 0.72);
   background-color: #070b14;
   background-image: radial-gradient(circle at 22% 18%, #10203d 0%, #070b14 58%, #03050a 100%);
 }
+
 @media (min-width: 48rem) {
   .sidebar {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
-    width: 24rem;
+    width: 18.5rem;
+    padding: 2.5rem 2rem;
     text-align: right;
+    border-right: 1px solid rgba(56, 189, 248, 0.16);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 }
+
 @media (min-width: 64rem) {
   .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 24rem;
-    text-align: right;
-  }
-}
-@media (min-width: 96rem) {
-  .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 44rem;
-    text-align: right;
+    width: 20rem;
+    padding: 2.75rem 2.25rem;
   }
 }
 
-/* Sidebar links */
 .sidebar a {
-  color: #fff;
+  color: #f8fafc;
 }
 
-/* About section */
+.sidebar a:hover,
+.sidebar a:focus {
+  color: #7dd3fc;
+  text-decoration: none;
+}
+
+/* About section in sidebar */
 .sidebar-about h1 {
-  color: #fff;
+  color: #ffffff;
   margin-top: 0;
-  font-family: "Abril Fatface", serif;
-  font-size: 3.25rem;
+  margin-bottom: 0.4rem;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 2.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.sidebar-about .lead {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(203, 213, 225, 0.85);
+  margin-bottom: 1.75rem;
 }
 
 /* Sidebar nav */
 .sidebar-nav {
   padding-left: 0;
+  margin-bottom: 1.75rem;
   list-style: none;
 }
+
 .sidebar-nav-item {
   display: block;
-}
-a.sidebar-nav-item:hover,
-a.sidebar-nav-item:focus {
-  text-decoration: underline;
-}
-.sidebar-nav-item.active {
-  font-weight: bold;
+  margin-bottom: 0.45rem;
+  font-size: 0.96rem;
 }
 
-/* Sticky sidebar
- *
- * Add the `sidebar-sticky` class to the sidebar's container to affix it the
- * contents to the bottom of the sidebar in tablets and up.
- */
+.sidebar-nav-item a {
+  display: inline-block;
+  padding: 0.12rem 0;
+  color: rgba(241, 245, 249, 0.88);
+}
+
+.sidebar-nav-item a:hover,
+.sidebar-nav-item a:focus {
+  color: #38bdf8;
+}
+
+.sidebar-nav-item.active a {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+/* Social icon row in sidebar */
+.sidebar-nav > a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  margin-left: 0.45rem;
+  font-size: 1.25rem;
+  color: rgba(226, 232, 240, 0.82);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.sidebar-nav > a:hover {
+  color: #38bdf8;
+  transform: translateY(-2px);
+}
 
 .sidebar-sticky {
   position: relative;
   z-index: 2;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  max-width: none;
 }
 
-@media (min-width: 48em) {
-  .sidebar-sticky {
-    position: absolute;
-    right:  1rem;
-    bottom: 1rem;
-    left:   1rem;
-    z-index: 2;
-  }
+.sidebar-sticky > span.sidebar-nav-item,
+.sidebar-sticky > p {
+  font-size: 0.78rem;
+  color: rgba(148, 163, 184, 0.78);
+  margin-bottom: 0.25rem;
 }
 
-
-/* Container
- *
- * Align the contents of the site above the proper threshold with some margin-fu
- * with a 25%-wide `.sidebar`.
+/*
+ * Main Content Container
  */
 
 .content {
-  padding-top:    4rem;
-  padding-bottom: 2rem;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 48rem) {
   .content {
-    max-width: 44rem;
-    margin-left: 26rem;
+    max-width: 52rem;
+    margin-left: 20.5rem;
     margin-right: 2rem;
+    padding-top: 3.25rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }
 
 @media (min-width: 64rem) {
   .content {
-    margin-left: 26rem;
-    margin-right: 4rem;
+    max-width: 56rem;
+    margin-left: 23rem;
+    margin-right: 3rem;
   }
 }
 
-@media (min-width: 96rem) {
+@media (min-width: 84rem) {
   .content {
-    margin-left: 46rem;
-    margin-right: 4rem;
+    max-width: 58rem;
+    margin-left: 24.5rem;
+    margin-right: auto;
   }
 }
 
 /*
  * Reverse layout
- *
- * Flip the orientation of the page by placing the `.sidebar` on the right.
  */
 
 @media (min-width: 48rem) {
   .layout-reverse .sidebar {
     left: auto;
     right: 0;
+    border-right: none;
+    border-left: 1px solid rgba(56, 189, 248, 0.16);
   }
   .layout-reverse .content {
     margin-left: 2rem;
-    margin-right: 26rem;
+    margin-right: 20.5rem;
   }
-}
-
-@media (min-width: 64rem) {
-  .layout-reverse .content {
-    margin-left: 4rem;
-    margin-right: 26rem;
-  }
-}
-
-@media (min-width: 96rem) {
-  .layout-reverse .content {
-    margin-left: 4rem;
-    margin-right: 46rem;
-  }
-}
-
-
-/*
- * Themes
- *
- * As of v1.1, Hyde includes optional themes to color the sidebar and links
- * within blog posts. To use, add the class of your choosing to the `body`.
- */
-
-/* Base16 (http://chriskempson.github.io/base16/#default) */
-
-/* Custom */
-.theme-base-12 .sidebar {
-  background-color: #a31f34;
-}
-.theme-base-12 .content a,
-.theme-base-12 .related-posts li a:hover {
-  color: #a31f34;
-}
-
-/* Red */
-.theme-base-08 .sidebar {
-  background-color: #ac4142;
-}
-.theme-base-08 .content a,
-.theme-base-08 .related-posts li a:hover {
-  color: #ac4142;
-}
-
-/* Orange */
-.theme-base-09 .sidebar {
-  background-color: #d28445;
-}
-.theme-base-09 .content a,
-.theme-base-09 .related-posts li a:hover {
-  color: #d28445;
-}
-
-/* Yellow */
-.theme-base-0a .sidebar {
-  background-color: #f4bf75;
-}
-.theme-base-0a .content a,
-.theme-base-0a .related-posts li a:hover {
-  color: #f4bf75;
-}
-
-/* Green */
-.theme-base-0b .sidebar {
-  background-color: #90a959;
-}
-.theme-base-0b .content a,
-.theme-base-0b .related-posts li a:hover {
-  color: #90a959;
-}
-
-/* Cyan */
-.theme-base-0c .sidebar {
-  background-color: #75b5aa;
-}
-.theme-base-0c .content a,
-.theme-base-0c .related-posts li a:hover {
-  color: #75b5aa;
-}
-
-/* Blue */
-.theme-base-0d .sidebar {
-  background-color: #6a9fb5;
-}
-.theme-base-0d .content a,
-.theme-base-0d .related-posts li a:hover {
-  color: #6a9fb5;
-}
-
-/* Magenta */
-.theme-base-0e .sidebar {
-  background-color: #aa759f;
-}
-.theme-base-0e .content a,
-.theme-base-0e .related-posts li a:hover {
-  color: #aa759f;
-}
-
-/* Brown */
-.theme-base-0f .sidebar {
-  background-color: #8f5536;
-}
-.theme-base-0f .content a,
-.theme-base-0f .related-posts li a:hover {
-  color: #8f5536;
 }
 
 /*
- * Homepage suture hero
+ * Themes (preserved for compatibility)
  */
+
+.theme-base-12 .sidebar { background-color: #a31f34; }
+.theme-base-12 .content a, .theme-base-12 .related-posts li a:hover { color: #a31f34; }
+.theme-base-08 .sidebar { background-color: #ac4142; }
+.theme-base-08 .content a, .theme-base-08 .related-posts li a:hover { color: #ac4142; }
+.theme-base-09 .sidebar { background-color: #d28445; }
+.theme-base-09 .content a, .theme-base-09 .related-posts li a:hover { color: #d28445; }
+.theme-base-0a .sidebar { background-color: #f4bf75; }
+.theme-base-0a .content a, .theme-base-0a .related-posts li a:hover { color: #f4bf75; }
+.theme-base-0b .sidebar { background-color: #90a959; }
+.theme-base-0b .content a, .theme-base-0b .related-posts li a:hover { color: #90a959; }
+.theme-base-0c .sidebar { background-color: #75b5aa; }
+.theme-base-0c .content a, .theme-base-0c .related-posts li a:hover { color: #75b5aa; }
+.theme-base-0d .sidebar { background-color: #6a9fb5; }
+.theme-base-0d .content a, .theme-base-0d .related-posts li a:hover { color: #6a9fb5; }
+.theme-base-0e .sidebar { background-color: #aa759f; }
+.theme-base-0e .content a, .theme-base-0e .related-posts li a:hover { color: #aa759f; }
+.theme-base-0f .sidebar { background-color: #8f5536; }
+.theme-base-0f .content a, .theme-base-0f .related-posts li a:hover { color: #8f5536; }
+
+/*
+ * Homepage Profile Hero
+ */
+
+.profile-hero {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.75rem;
+  align-items: center;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+@media (min-width: 40rem) {
+  .profile-hero {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2.25rem;
+  }
+}
+
+.profile-hero__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-hero__name {
+  margin: 0 0 0.25rem;
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.profile-hero__role {
+  margin: 0 0 0.75rem;
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: #0284c7;
+}
+
+.profile-hero__tagline {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.88rem;
+  color: #475569;
+  background: #f1f5f9;
+  border-left: 3px solid #0284c7;
+  border-radius: 0 6px 6px 0;
+}
+
+.profile-hero__bio p {
+  margin-bottom: 0.85rem;
+  font-size: 0.96rem;
+  color: #334155;
+  text-align: left;
+}
+
+.profile-hero__photo {
+  flex-shrink: 0;
+}
+
+.profile-hero__photo img {
+  width: 11.5rem;
+  height: 15rem;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.22);
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .profile-hero__photo img {
+    width: 12.25rem;
+    height: 16rem;
+  }
+}
+
+/* Research Interest Tags */
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+}
+
+.interest-tag {
+  display: inline-block;
+  padding: 0.24rem 0.68rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #0369a1;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 999px;
+}
+
+/*
+ * Homepage Research Highlight (Suture Hero)
+ */
+
+.research-highlight {
+  margin: 0 0 2.5rem;
+}
 
 .home-hero {
   position: relative;
-  height: 11.5rem;
-  margin: 0 0 0.35rem;
-  background: #171717;
+  height: 12.5rem;
+  margin: 0;
+  background: #0f172a;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.25);
   overflow: hidden;
 }
 
@@ -322,16 +381,158 @@ a.sidebar-nav-item:focus {
 }
 
 .home-hero__caption {
-  margin: 0.55rem 0 1.6rem;
-  color: #8a8a8a;
-  font-family: "EB Garamond", serif;
-  font-size: 1.2rem;
+  margin: 0.6rem 0 0;
+  color: #64748b;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.home-hero__caption::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0284c7;
+  flex-shrink: 0;
 }
 
 @media (min-width: 48rem) {
   .home-hero {
-    height: 18.5rem;
+    height: 17.5rem;
   }
+}
+
+/*
+ * Structured Academic Sections
+ */
+
+.content h2 {
+  margin-top: 2.35rem;
+  margin-bottom: 1rem;
+  padding-left: 0.75rem;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #0f172a;
+  border-left: 3.5px solid #0284c7;
+  line-height: 1.3;
+}
+
+.content h3 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* News Timeline */
+.news-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1.5rem;
+}
+
+.news-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 0.94rem;
+}
+
+.news-list li:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 36rem) {
+  .news-list li {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+}
+
+.news-date {
+  flex-shrink: 0;
+  display: inline-block;
+  width: fit-content;
+  min-width: 4.5rem;
+  padding: 0.12rem 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #0369a1;
+  background: #f0f9ff;
+  border: 1px solid #e0f2fe;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.news-text {
+  flex: 1;
+  color: #334155;
+}
+
+/* Structured Info Lists (Education / Experience / Projects) */
+.structured-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1.5rem;
+}
+
+.structured-list li {
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.55rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.94rem;
+  line-height: 1.58;
+}
+
+.item-meta {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+.role-badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #0f766e;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+/* Compact bullet lists (Honors, Service, Talks, Teaching) */
+.compact-list {
+  padding-left: 1.2rem;
+  margin: 0 0 1.5rem;
+}
+
+.compact-list li {
+  margin-bottom: 0.45rem;
+  font-size: 0.94rem;
+}
+
+.compact-list li::marker {
+  color: #38bdf8;
+}
+
+.visitor-map {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
 }
 
 /*
@@ -380,12 +581,6 @@ a.sidebar-nav-item:focus {
 @keyframes techGlowFloat {
   0%   { transform: translate(0, 0) scale(1); opacity: 0.75; }
   100% { transform: translate(60px, 140px) scale(1.18); opacity: 1; }
-}
-
-@media (min-width: 48rem) {
-  .sidebar {
-    border-right: 1px solid rgba(56, 189, 248, 0.16);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
