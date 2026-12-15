@@ -58,10 +58,13 @@ html {
  */
 
 .sidebar {
+  position: relative;
+  overflow: hidden;
   text-align: center;
   padding: 2rem 2rem 2rem 2rem;
-  color: rgba(255,255,255,.5);
-  background-color: #202020;
+  color: rgba(255,255,255,.65);
+  background-color: #070b14;
+  background-image: radial-gradient(circle at 22% 18%, #10203d 0%, #070b14 58%, #03050a 100%);
 }
 @media (min-width: 48rem) {
   .sidebar {
@@ -129,12 +132,18 @@ a.sidebar-nav-item:focus {
  * contents to the bottom of the sidebar in tablets and up.
  */
 
+.sidebar-sticky {
+  position: relative;
+  z-index: 2;
+}
+
 @media (min-width: 48em) {
   .sidebar-sticky {
     position: absolute;
     right:  1rem;
     bottom: 1rem;
     left:   1rem;
+    z-index: 2;
   }
 }
 
@@ -322,5 +331,65 @@ a.sidebar-nav-item:focus {
 @media (min-width: 48rem) {
   .home-hero {
     height: 18.5rem;
+  }
+}
+
+/*
+ * Sidebar dynamic tech background
+ */
+
+.tech-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tech-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 50% 45%, black 35%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, black 35%, transparent 85%);
+}
+
+.tech-bg-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: -60px;
+  left: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.06) 55%, transparent 75%);
+  filter: blur(36px);
+  animation: techGlowFloat 12s ease-in-out infinite alternate;
+}
+
+.tech-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes techGlowFloat {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.75; }
+  100% { transform: translate(60px, 140px) scale(1.18); opacity: 1; }
+}
+
+@media (min-width: 48rem) {
+  .sidebar {
+    border-right: 1px solid rgba(56, 189, 248, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-bg-glow {
+    animation: none;
   }
 }

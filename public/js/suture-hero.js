@@ -1,5 +1,9 @@
-/* Homepage hero: a needle passes straight down through a wound, the
-   forceps grasps the tail, then the suture wraps once around the driver.
+/* Homepage hero, one instrument tie:
+   1. The needle driver follows the needle straight through the wound.
+   2. Forceps appear, grasp the exited tail, and lift it.
+   3. That tail wraps once around the driver.
+   4. The driver grasps the upper strand; the forceps move with it.
+   5. The two instruments pull apart and the wound closes.
    Pauses off-screen. One still frame if motion is reduced. */
 (function () {
   'use strict';
@@ -12,17 +16,22 @@
   var W = 1440;
   var H = 560;
   var BITE_X = 740;
-  var APPROACH = 0.9;
-  var ENTER = 2.6;
-  var EXIT = 5.8;
-  var GRAB = 8.2;
-  var PULL = 10.4;
-  var WRAP = 13.6;
-  var CINCH = 15.4;
-  var HOLD = 16.8;
-  var END = 18.6;
-  var STILL = 15.6;
+  var ENTER = 2.3;
+  var EXIT = 5.2;
+  var SETTLE = 6.6;
+  var GRAB = 8.6;
+  var LIFT = 10.6;
+  var WRAP = 13.4;
+  var REACH = 15.2;
+  var TIGHT = 17.4;
+  var HOLD = 18.8;
+  var END = 20.6;
+  var STILL = 17.6;
   var MID = 292;
+  var POST = [590, 138];
+  var GRAB_AT = [742, 146];
+  var A0 = 0.35;
+  var LOOP_R = 58;
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var SILK = '#f0d7a6';
@@ -41,28 +50,33 @@
   }
 
   function closure(t) {
-    return smooth(ramp(t, GRAB + 0.15, PULL)) * (1 - smooth(ramp(t, HOLD + 0.4, END)));
+    return smooth(ramp(t, REACH + 0.15, TIGHT)) * (1 - smooth(ramp(t, HOLD + 0.45, END)));
   }
 
   function upperY(x, t) {
     var y = MID - (1 - closure(t)) * 96 * opening(x);
     var press = 0;
-    if (t >= APPROACH && t <= EXIT) press = Math.sin(ramp(t, APPROACH, EXIT) * Math.PI);
-    return y + press * 18 * Math.exp(-Math.pow((x - BITE_X) / 32, 2));
+    if (t >= 0.6 && t <= EXIT) press = Math.sin(ramp(t, 0.6, EXIT) * Math.PI);
+    return y + press * 16 * Math.exp(-Math.pow((x - BITE_X) / 32, 2));
   }
 
   function lowerY(x, t) {
     var y = MID + (1 - closure(t)) * 96 * opening(x);
     var press = 0;
     if (t >= ENTER && t <= GRAB) press = Math.sin(ramp(t, ENTER, GRAB) * Math.PI);
-    return y - press * 16 * Math.exp(-Math.pow((x - BITE_X) / 32, 2));
+    return y - press * 14 * Math.exp(-Math.pow((x - BITE_X) / 32, 2));
   }
 
   function entryPt(t) { return [BITE_X, upperY(BITE_X, t)]; }
   function exitPt(t) { return [BITE_X, lowerY(BITE_X, t)]; }
+
   function tailPt(t) {
     var exit = exitPt(t);
-    return [BITE_X, exit[1] + 58];
+    return [BITE_X, exit[1] + 46];
+  }
+
+  function wrapOffset() {
+    return [Math.cos(A0) * LOOP_R, Math.sin(A0) * LOOP_R];
   }
 
   function samples(fn, t) {
@@ -72,43 +86,94 @@
     return pts;
   }
 
-  function driverJaw(t) {
-    var k = smooth(ramp(t, 0.3, ENTER));
-    var x = lerp(500, 590, k);
-    var y = lerp(118, 140, k);
-    var into = smooth(ramp(t, GRAB + 0.2, PULL));
-    x = lerp(x, 620, into);
-    y = lerp(y, 96, into);
-    var aside = smooth(ramp(t, CINCH, HOLD));
-    return [lerp(x, 560, aside), lerp(y, 124, aside)];
-  }
-
-  function needleTip(t) {
+  function tipAt(t) {
     var entry = entryPt(t);
     var tail = tailPt(t);
     if (t < ENTER) {
-      var k = smooth(ramp(t, APPROACH, ENTER));
-      return [lerp(548, BITE_X, k), lerp(146, entry[1], k)];
+      var k = smooth(ramp(t, 0.45, ENTER));
+      return [lerp(540, BITE_X, k), lerp(150, entry[1], k)];
     }
     if (t < EXIT) {
       var k2 = smooth(ramp(t, ENTER, EXIT));
       return [BITE_X, lerp(entry[1], tail[1], k2)];
     }
-    if (t < GRAB) return tail;
+    return tail;
+  }
+
+  function followJaw(t) {
+    var tip = tipAt(t);
+    if (t < ENTER) {
+      var k = smooth(ramp(t, 0.35, ENTER));
+      return [lerp(400, tip[0] - 36, k), lerp(92, tip[1] - 30, k)];
+    }
+    var k2 = smooth(ramp(t, ENTER, EXIT));
+    return [lerp(tip[0] - 36, tip[0] - 26, k2), tip[1] - 32];
+  }
+
+  function upperFree(t) {
+    var entry = entryPt(t);
+    return [BITE_X + 6, entry[1] - 58];
+  }
+
+  function driverJaw(t) {
+    if (t < EXIT) return followJaw(t);
+    var left = followJaw(EXIT);
+    if (t < SETTLE) {
+      var k = smooth(ramp(t, EXIT, SETTLE));
+      return [lerp(left[0], POST[0], k), lerp(left[1], POST[1], k)];
+    }
+    if (t < WRAP) return POST.slice();
+    if (t < REACH) {
+      var k2 = smooth(ramp(t, WRAP, REACH));
+      return [lerp(POST[0], GRAB_AT[0], k2), lerp(POST[1], GRAB_AT[1], k2)];
+    }
+    var k3 = smooth(ramp(t, REACH, TIGHT));
+    return [lerp(GRAB_AT[0], 390, k3), lerp(GRAB_AT[1], 86, k3)];
+  }
+
+  function forcepsPinch(t) {
+    var tail = tailPt(t);
+    var wait = [1200, 210];
+    var off = wrapOffset();
+    if (t < SETTLE) return wait;
+    if (t < GRAB) {
+      var k = smooth(ramp(t, SETTLE, GRAB));
+      return [lerp(wait[0], tail[0], k), lerp(wait[1], tail[1], k)];
+    }
+    if (t < LIFT) {
+      var k2 = smooth(ramp(t, GRAB, LIFT));
+      var lifted = [POST[0] + off[0], POST[1] + off[1]];
+      return [lerp(tail[0], lifted[0], k2), lerp(tail[1], lifted[1], k2)];
+    }
+    if (t < WRAP) {
+      var turns = smooth(ramp(t, LIFT, WRAP));
+      var ang = A0 + turns * Math.PI * 2;
+      return [POST[0] + Math.cos(ang) * LOOP_R, POST[1] + Math.sin(ang) * LOOP_R];
+    }
     var jaw = driverJaw(t);
-    var k3 = smooth(ramp(t, GRAB, GRAB + 0.7));
-    return [lerp(tail[0], jaw[0] + 16, k3), lerp(tail[1], jaw[1] + 4, k3)];
+    if (t < REACH) return [jaw[0] + off[0], jaw[1] + off[1]];
+    var atReach = [GRAB_AT[0] + off[0], GRAB_AT[1] + off[1]];
+    var k3 = smooth(ramp(t, REACH, TIGHT));
+    return [lerp(atReach[0], 1120, k3), lerp(atReach[1], 268, k3)];
+  }
+
+  function upperEnd(t) {
+    var free = upperFree(t);
+    if (t < WRAP) return free;
+    var jaw = driverJaw(t);
+    var k = smooth(ramp(t, WRAP, REACH));
+    return [lerp(free[0], jaw[0] + 8, k), lerp(free[1], jaw[1], k)];
   }
 
   function loopGeom(t) {
-    var jaw = driverJaw(t);
-    var cinch = smooth(ramp(t, WRAP, CINCH));
-    var turns = smooth(ramp(t, PULL, WRAP));
-    var a0 = Math.PI / 2;
+    var jaw = t < WRAP ? POST : driverJaw(t);
+    var turns = smooth(ramp(t, LIFT, WRAP));
+    var cinch = smooth(ramp(t, REACH, TIGHT));
+    var a0 = A0;
     return {
       cx: lerp(jaw[0], BITE_X, cinch),
       cy: lerp(jaw[1], MID, cinch),
-      radius: lerp(78, 6.5, cinch),
+      radius: lerp(LOOP_R, 6, cinch),
       a0: a0,
       a1: a0 + turns * Math.PI * 2,
       turns: turns,
@@ -116,157 +181,160 @@
     };
   }
 
-  function forcepsPinch(t) {
-    var tail = tailPt(t);
-    var wait = [1160, 150];
-    if (t < EXIT) return wait;
-    if (t < GRAB) {
-      var k = smooth(ramp(t, EXIT, GRAB));
-      return [lerp(wait[0], tail[0], k), lerp(wait[1], tail[1], k)];
-    }
-    if (t < PULL) {
-      var k2 = smooth(ramp(t, GRAB, PULL));
-      return [lerp(tail[0], 900, k2), lerp(tail[1], 210, k2)];
-    }
-    var loop = loopGeom(t);
-    var hold = [loop.cx + loop.radius + 36, loop.cy];
-    var k3 = smooth(ramp(t, PULL, PULL + 0.5));
-    return [lerp(900, hold[0], k3), lerp(210, hold[1], k3)];
-  }
-
   function paintSilk(trace) {
     trace();
     ctx.strokeStyle = 'rgba(0,0,0,0.4)';
-    ctx.lineWidth = 6.4;
+    ctx.lineWidth = 6.2;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.stroke();
     trace();
     ctx.strokeStyle = SILK;
-    ctx.lineWidth = 3.15;
+    ctx.lineWidth = 3.1;
     ctx.stroke();
   }
 
-  function drawThread(t, jaw) {
+  function drawThread(t) {
     var entry = entryPt(t);
     var exit = exitPt(t);
-    var tip = needleTip(t);
-    if (t < ENTER - 0.05) return;
+    var tip = tipAt(t);
+    var jaw = driverJaw(t);
+    if (t < 0.7) return;
 
-    if (t < PULL) {
-      var lead = [jaw[0] + 14, jaw[1] + 6];
+    if (t < EXIT) {
       paintSilk(function () {
-        var y;
         ctx.beginPath();
-        ctx.moveTo(lead[0], lead[1]);
-        ctx.quadraticCurveTo((lead[0] + BITE_X) / 2, Math.min(lead[1], entry[1]) - 6, BITE_X, entry[1]);
-        y = t < EXIT ? Math.max(entry[1], tip[1]) : exit[1];
-        ctx.lineTo(BITE_X, y);
-        if (t >= EXIT) ctx.lineTo(t < GRAB ? tailPt(t)[0] : forcepsPinch(t)[0], t < GRAB ? tailPt(t)[1] : forcepsPinch(t)[1]);
+        ctx.moveTo(jaw[0], jaw[1]);
+        ctx.quadraticCurveTo((jaw[0] + entry[0]) / 2, jaw[1] + 8, entry[0], entry[1]);
+        ctx.lineTo(BITE_X, Math.max(entry[1], tip[1]));
       });
       return;
     }
 
-    var loop = loopGeom(t);
-    var pinch = forcepsPinch(t);
+    if (t < LIFT) {
+      var end = t < GRAB ? tailPt(t) : forcepsPinch(t);
+      var free = upperFree(t);
+      var release = smooth(ramp(t, EXIT, SETTLE));
+      paintSilk(function () {
+        var hx = lerp(jaw[0], free[0], release);
+        var hy = lerp(jaw[1], free[1], release);
+        ctx.beginPath();
+        ctx.moveTo(hx, hy);
+        ctx.lineTo(entry[0], entry[1]);
+        ctx.lineTo(BITE_X, exit[1]);
+        ctx.lineTo(end[0], end[1]);
+      });
+      return;
+    }
+
+    if (t < REACH) {
+      var loop = loopGeom(t);
+      var up = upperEnd(t);
+      var pinch = forcepsPinch(t);
+      paintSilk(function () {
+        var sx = loop.cx + Math.cos(loop.a0) * loop.radius;
+        var sy = loop.cy + Math.sin(loop.a0) * loop.radius;
+        ctx.beginPath();
+        ctx.moveTo(up[0], up[1]);
+        ctx.lineTo(entry[0], entry[1]);
+        ctx.lineTo(BITE_X, exit[1]);
+        ctx.quadraticCurveTo(BITE_X + 80, (exit[1] + sy) / 2, sx, sy);
+        if (loop.turns > 0.02) ctx.arc(loop.cx, loop.cy, Math.max(1, loop.radius), loop.a0, loop.a1);
+        ctx.lineTo(pinch[0], pinch[1]);
+      });
+      return;
+    }
+
+    var knot = [BITE_X, MID];
+    var pinch2 = forcepsPinch(t);
+    var loop2 = loopGeom(t);
     paintSilk(function () {
-      var sx = loop.cx + Math.cos(loop.a0) * loop.radius;
-      var sy = loop.cy + Math.sin(loop.a0) * loop.radius;
-      var ex = loop.cx + Math.cos(loop.a1) * loop.radius;
-      var ey = loop.cy + Math.sin(loop.a1) * loop.radius;
       ctx.beginPath();
-      ctx.moveTo(BITE_X, (entry[1] + exit[1]) / 2);
-      ctx.lineTo(sx, sy);
-      if (loop.turns > 0.02) ctx.arc(loop.cx, loop.cy, Math.max(1, loop.radius), loop.a0, loop.a1);
-      ctx.lineTo(loop.turns > 0.02 ? ex : sx, loop.turns > 0.02 ? ey : sy);
-      ctx.lineTo(pinch[0], pinch[1]);
+      ctx.moveTo(jaw[0], jaw[1]);
+      ctx.quadraticCurveTo((jaw[0] + knot[0]) / 2, jaw[1] + 30, knot[0], knot[1]);
+      ctx.lineTo(pinch2[0], pinch2[1]);
     });
+    if (loop2.radius > 8 && loop2.cinch < 0.92) {
+      paintSilk(function () {
+        ctx.beginPath();
+        ctx.arc(loop2.cx, loop2.cy, loop2.radius, 0, Math.PI * 2);
+      });
+    }
   }
 
-  function drawNeedlePoint(x, y) {
+  function drawNeedle(jaw, tip) {
     ctx.strokeStyle = '#f7f4ee';
     ctx.lineWidth = 2.7;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(x, y - 15);
-    ctx.quadraticCurveTo(x - 9, y - 5, x, y);
+    ctx.moveTo(jaw[0] + 4, jaw[1] + 2);
+    ctx.quadraticCurveTo((jaw[0] + tip[0]) / 2 - 6, (jaw[1] + tip[1]) / 2, tip[0], tip[1]);
     ctx.stroke();
   }
 
-  function drawDriver(jaw, tip, t) {
-    var reach = t >= PULL ? 78 : 16;
-    ctx.strokeStyle = METAL;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = 7;
-    ctx.beginPath();
-    ctx.moveTo(140, 52);
-    ctx.quadraticCurveTo(300, 36, jaw[0] - reach, jaw[1]);
-    ctx.stroke();
+  function drawJaws(x, y, angle, open, length) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
     ctx.strokeStyle = METAL;
     ctx.lineWidth = 2.8;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(jaw[0] - reach, jaw[1] - 7);
-    ctx.lineTo(jaw[0] + 16, jaw[1] - 2);
-    ctx.moveTo(jaw[0] - reach, jaw[1] + 7);
-    ctx.lineTo(jaw[0] + 16, jaw[1] + 2);
+    ctx.moveTo(0, -3 - open * 9);
+    ctx.lineTo(length, -1.5 - open * 13);
+    ctx.moveTo(0, 3 + open * 9);
+    ctx.lineTo(length, 1.5 + open * 13);
     ctx.stroke();
-    if (t >= GRAB && t < PULL) {
-      ctx.strokeStyle = '#f7f4ee';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(jaw[0] + 10, jaw[1]);
-      ctx.quadraticCurveTo(jaw[0] + 28, jaw[1] + 14, jaw[0] + 22, jaw[1] - 4);
-      ctx.stroke();
-    }
-    if (t < EXIT) {
-      var entry = entryPt(t);
-      ctx.strokeStyle = '#f7f4ee';
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.moveTo(jaw[0] + 12, jaw[1] + 2);
-      ctx.quadraticCurveTo((jaw[0] + entry[0]) / 2, jaw[1] + 26, entry[0], entry[1] - 2);
-      ctx.stroke();
-    }
+    ctx.restore();
   }
 
-  function drawForceps(pinch, open) {
-    var anchor = [1340, 58];
-    var angle = Math.atan2(pinch[1] - anchor[1], pinch[0] - anchor[0]);
-    var bx = pinch[0] - Math.cos(angle) * 38;
-    var by = pinch[1] - Math.sin(angle) * 38;
+  function drawDriver(jaw, t) {
+    var tip = tipAt(t);
+    var aim;
+    if (t < EXIT) aim = Math.atan2(tip[1] - jaw[1], tip[0] - jaw[0]);
+    else if (t < REACH) aim = Math.atan2(upperFree(t)[1] - jaw[1], upperFree(t)[0] - jaw[0]);
+    else aim = 0.55;
+    var spread = t < EXIT ? 0.06 : t < WRAP ? 0.45 : lerp(1, 0.06, smooth(ramp(t, WRAP + 0.25, REACH)));
+    var bx = jaw[0] - Math.cos(aim) * 8;
+    var by = jaw[1] - Math.sin(aim) * 8;
     ctx.strokeStyle = METAL;
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 7;
     ctx.beginPath();
-    ctx.moveTo(anchor[0], anchor[1]);
-    ctx.quadraticCurveTo(Math.max(bx, 980), anchor[1], bx, by);
+    ctx.moveTo(150, 50);
+    ctx.quadraticCurveTo(jaw[0] - 70, 62, bx, by);
     ctx.stroke();
-    ctx.save();
-    ctx.translate(bx, by);
-    ctx.rotate(angle);
-    ctx.lineWidth = 3.1;
+    drawJaws(bx, by, aim, spread, 28);
+    if (t < EXIT) drawNeedle(jaw, tip);
+  }
+
+  function drawForceps(pinch, open, aimAt) {
+    var angle = Math.atan2(aimAt[1] - pinch[1], aimAt[0] - pinch[0]);
+    var bx = pinch[0] - Math.cos(angle) * 34;
+    var by = pinch[1] - Math.sin(angle) * 34;
+    ctx.strokeStyle = METAL;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 7;
     ctx.beginPath();
-    ctx.moveTo(0, -4 - open * 11);
-    ctx.lineTo(46, -2 - open * 16);
-    ctx.moveTo(0, 4 + open * 11);
-    ctx.lineTo(46, 2 + open * 16);
+    ctx.moveTo(1360, 54);
+    ctx.quadraticCurveTo(Math.max(bx + 90, 1000), Math.min(by, 80), bx, by);
     ctx.stroke();
-    ctx.restore();
+    drawJaws(bx, by, angle, open, 40);
   }
 
   function draw(t) {
     var upper = samples(upperY, t);
     var lower = samples(lowerY, t);
     var jaw = driverJaw(t);
-    var tip = needleTip(t);
     var pinch = forcepsPinch(t);
-    var openJaw = 1 - smooth(ramp(t, GRAB - 0.55, GRAB));
-    if (t >= GRAB) openJaw = 0.1;
-    var show = ramp(t, 0.15, 0.85) * (1 - ramp(t, END - 1.05, END));
-    var knot = smooth(ramp(t, WRAP + 0.2, CINCH)) * (1 - smooth(ramp(t, HOLD + 0.35, END)));
-    var i, x, y, label;
+    var tip = tipAt(t);
+    var show = ramp(t, 0.15, 0.8) * (1 - ramp(t, END - 1.05, END));
+    var forcepsShow = smooth(ramp(t, SETTLE - 0.15, SETTLE + 0.45)) * (1 - ramp(t, END - 1.05, END));
+    var openForceps = t < GRAB ? 1 : 0.08;
+    var knot = smooth(ramp(t, REACH + 0.8, TIGHT)) * (1 - smooth(ramp(t, HOLD + 0.3, END)));
+    var i, x, y, label, aimAt;
 
     ctx.fillStyle = INK;
     ctx.fillRect(0, 0, W, H);
@@ -330,15 +398,23 @@
     }
 
     ctx.globalAlpha = show;
-    if (t < HOLD + 1.1) drawDriver(jaw, tip, t);
+    if (t < HOLD + 1) drawDriver(jaw, t);
     ctx.globalAlpha = 1;
 
-    if (t > APPROACH) drawThread(t, jaw);
+    if (t > 0.55) drawThread(t);
 
-    if (t < GRAB) drawNeedlePoint(tip[0], tip[1]);
+    if (t >= EXIT && t < GRAB) {
+      ctx.strokeStyle = '#f7f4ee';
+      ctx.lineWidth = 2.7;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(tip[0], tip[1] - 14);
+      ctx.quadraticCurveTo(tip[0] - 8, tip[1] - 4, tip[0], tip[1]);
+      ctx.stroke();
+    }
 
-    if (knot > 0.55) {
-      ctx.globalAlpha = smooth(ramp(knot, 0.55, 1));
+    if (knot > 0.45) {
+      ctx.globalAlpha = smooth(ramp(knot, 0.45, 1));
       ctx.fillStyle = SILK;
       ctx.beginPath();
       ctx.arc(BITE_X, MID, 5.5, 0, Math.PI * 2);
@@ -346,11 +422,14 @@
       ctx.globalAlpha = 1;
     }
 
-    ctx.globalAlpha = show;
-    if (t > EXIT - 0.15 && t < HOLD + 1.1) drawForceps(pinch, openJaw);
-    ctx.globalAlpha = 1;
+    if (t > SETTLE - 0.2 && t < HOLD + 1) {
+      aimAt = t < LIFT ? tailPt(t) : t < TIGHT ? jaw : [BITE_X, MID];
+      ctx.globalAlpha = forcepsShow;
+      drawForceps(pinch, openForceps, aimAt);
+      ctx.globalAlpha = 1;
+    }
 
-    label = t < EXIT ? 'Bite' : t < PULL ? 'Grasp' : t < CINCH ? 'Wrap' : 'Knot';
+    label = t < EXIT ? 'Bite' : t < LIFT ? 'Grasp' : t < WRAP ? 'Wrap' : t < REACH ? 'Tie' : 'Knot';
     ctx.globalAlpha = 0.92;
     ctx.fillStyle = GOLD;
     ctx.font = '600 28px "EB Garamond", Georgia, serif';
@@ -361,7 +440,8 @@
   var scale = 1;
   var offX = 0;
   var offY = 0;
-  var time = reduce ? STILL : 0.2;
+  var seek = /(?:\?|&)frame=([\d.]+)/.exec(window.location.search);
+  var time = seek ? parseFloat(seek[1]) : (reduce ? STILL : 0.2);
 
   function paint() {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -397,7 +477,7 @@
     raf = window.requestAnimationFrame(tick);
   }
   function start() {
-    if (reduce || raf || !inView || document.hidden) return;
+    if (reduce || seek || raf || !inView || document.hidden) return;
     last = null;
     raf = window.requestAnimationFrame(tick);
   }
@@ -410,7 +490,7 @@
   if (window.ResizeObserver) new ResizeObserver(resize).observe(box);
   else window.addEventListener('resize', resize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
-  if (reduce) return;
+  if (reduce || seek) return;
   if (window.IntersectionObserver) {
     new IntersectionObserver(function (entries) {
       inView = entries[0].isIntersecting;
