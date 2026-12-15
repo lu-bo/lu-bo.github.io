@@ -6,9 +6,10 @@ title: Lu Bo's Home Page
 <section class="profile-hero">
   <div class="profile-hero__info">
     <div class="profile-banner">
+      <div class="profile-banner__eyebrow">Faculty Profile · Soochow University</div>
+
       <div class="profile-name-box">
-        <span class="profile-name-dot" aria-hidden="true"></span>
-        <h1 class="profile-hero__name">Bo Lu <span class="profile-name-cn">陆波</span></h1>
+        <h1 class="profile-hero__name">Bo Lu <span class="profile-name-cn">陆 波</span></h1>
       </div>
 
       <div class="profile-role-row">
@@ -18,16 +19,16 @@ title: Lu Bo's Home Page
 
       <div class="profile-tagline-row" aria-label="Identity">
         <span class="tagline-chip">Roboticist</span>
-        <span class="tagline-sep" aria-hidden="true">·</span>
+        <span class="tagline-sep" aria-hidden="true">◆</span>
         <span class="tagline-chip">Researcher</span>
-        <span class="tagline-sep" aria-hidden="true">·</span>
+        <span class="tagline-sep" aria-hidden="true">◆</span>
         <span class="tagline-chip">Explorer</span>
       </div>
     </div>
 
     <div class="profile-hero__bio">
       <p>
-        I am a Full Professor (since Oct. 2026) in the <a href="http://jdxy.suda.edu.cn/" target="_blank">School of Mechanical and Electrical Engineering</a> and Robotics and Micro-system Center, <a href="http://eng.suda.edu.cn/" target="_blank">Soochow University</a>. Previously, I was a Postdoctoral Research Fellow (2019.07 – 2021.09) in the <a href="http://www.mae.cuhk.edu.hk/" target="_blank">Department of Mechanical and Automation Engineering (MAE)</a> and <a href="http://www.cuhk.edu.hk/ri" target="_blank">CUHK T Stone Robotics Institute</a> at <a href="http://www.cuhk.edu.hk" target="_blank">The Chinese University of Hong Kong (CUHK)</a>, advised by <a href="https://www4.mae.cuhk.edu.hk/peoples/liu-yun-hui/" target="_blank">Prof. Yunhui Liu</a>.
+        I am a Full Professor (since Jul. 2026) in the <a href="http://jdxy.suda.edu.cn/" target="_blank">School of Mechanical and Electrical Engineering</a> and Robotics and Micro-system Center, <a href="http://eng.suda.edu.cn/" target="_blank">Soochow University</a>. Previously, I was a Postdoctoral Research Fellow (2019.07 – 2021.09) in the <a href="http://www.mae.cuhk.edu.hk/" target="_blank">Department of Mechanical and Automation Engineering (MAE)</a> and <a href="http://www.cuhk.edu.hk/ri" target="_blank">CUHK T Stone Robotics Institute</a> at <a href="http://www.cuhk.edu.hk" target="_blank">The Chinese University of Hong Kong (CUHK)</a>, advised by <a href="https://www4.mae.cuhk.edu.hk/peoples/liu-yun-hui/" target="_blank">Prof. Yunhui Liu</a>.
       </p>
       <p>
         I received my Ph.D. degree from the <a href="https://www.polyu.edu.hk/me/" target="_blank">Department of Mechanical Engineering (ME)</a> at <a href="https://www.polyu.edu.hk/en/" target="_blank">The Hong Kong Polytechnic University (PolyU)</a> in Jun. 2019, supervised by <a href="https://www.polyu.edu.hk/me/people/academic-teaching-staff/chu-kar-hang-henry-dr/" target="_blank">Dr. Henry K. Chu</a> and <a href="https://www.polyu.edu.hk/me/people/academic-teaching-staff/cheng-li-prof/" target="_blank">Prof. Li Cheng</a> (co-supervisor). During my Ph.D. studies, I attended the Winter School Programme on Medical Robotics at the <a href="https://www.imperial.ac.uk/hamlyn-centre/" target="_blank">Hamlyn Centre</a>, <a href="https://www.imperial.ac.uk/" target="_blank">Imperial College London</a> in 2017. Earlier, I received my M.S. degree under <a href="https://www.polyu.edu.hk/me/people/academic-teaching-staff/su-zhong-qing-prof/" target="_blank">Prof. Zhongqing Su</a> at PolyU and B.E. degree from <a href="https://en.dlut.edu.cn/" target="_blank">Dalian University of Technology (DLUT)</a>, China.
@@ -36,12 +37,12 @@ title: Lu Bo's Home Page
 
     <div class="interest-tags" aria-label="Research Interests">
       <span class="interest-tag">Medical Robotics</span>
-      <span class="interest-tag">Computer Vision</span>
+      <span class="interest-tag">Surgical Robotics with Embodied AI</span>
       <span class="interest-tag">Vision-Based Manipulation</span>
       <span class="interest-tag">Automation &amp; Control</span>
-      <span class="interest-tag">Trajectory Planning</span>
-      <span class="interest-tag">Surgical Tool Detection</span>
-      <span class="interest-tag">Surgical Procedure Understanding</span>
+      <span class="interest-tag">Intelligent Perception</span>
+      <span class="interest-tag">Surgical Navigation</span>
+      <span class="interest-tag">Surgical Parsing &amp; Understanding</span>
     </div>
   </div>
 </section>

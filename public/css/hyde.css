@@ -299,18 +299,22 @@ h1, h2, h3, h4, h5, h6 {
   min-width: 0;
 }
 
-/* Premium dark-tech header banner */
+/* Premium obsidian + champagne-gold editorial header banner */
 .profile-banner {
   position: relative;
   overflow: hidden;
-  padding: 1.6rem 1.75rem 1.5rem;
-  margin-bottom: 1.5rem;
+  padding: 1.75rem 2rem 1.55rem;
+  margin-bottom: 1.65rem;
   border-radius: 16px;
-  background: linear-gradient(135deg, #0b1324 0%, #132342 52%, #0f172a 100%);
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  box-shadow: 0 16px 36px -18px rgba(15, 23, 42, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at 92% 12%, rgba(212, 175, 122, 0.14), transparent 42%),
+    radial-gradient(circle at 12% 95%, rgba(56, 189, 248, 0.10), transparent 45%),
+    linear-gradient(135deg, #0b1120 0%, #151e32 55%, #0e1526 100%);
+  border: 1px solid rgba(226, 232, 240, 0.12);
+  box-shadow: 0 20px 44px -22px rgba(15, 23, 42, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+/* Precision hairline accent on top */
 .profile-banner::before {
   content: "";
   position: absolute;
@@ -318,18 +322,20 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, rgba(56, 189, 248, 0.9), rgba(99, 102, 241, 0.7), transparent 85%);
+  background: linear-gradient(90deg, #d4af7a 0%, rgba(212, 175, 122, 0.45) 38%, rgba(148, 163, 184, 0.15) 75%, transparent 100%);
 }
 
+/* Subtle architectural grid texture */
 .profile-banner::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(circle at 90% 15%, rgba(56, 189, 248, 0.16), transparent 45%),
-    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: auto, 24px 24px, 24px 24px;
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(135deg, black 20%, transparent 85%);
+  -webkit-mask-image: linear-gradient(135deg, black 20%, transparent 85%);
   pointer-events: none;
 }
 
@@ -338,106 +344,98 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 1;
 }
 
+.profile-banner__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(212, 175, 122, 0.88);
+  margin-bottom: 0.7rem;
+}
+
 /* Row 1: Name plaque */
 .profile-name-box {
   display: inline-flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.48rem 1.1rem 0.48rem 0.85rem;
-  margin-bottom: 0.95rem;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.profile-name-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
-  flex-shrink: 0;
+  align-items: baseline;
+  margin-bottom: 1.05rem;
 }
 
 .profile-hero__name {
   margin: 0;
-  font-size: 1.85rem;
+  font-size: 2.15rem;
   font-weight: 700;
-  color: #ffffff;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  color: #f8fafc;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .profile-name-cn {
   display: inline-block;
-  margin-left: 0.45rem;
-  padding-left: 0.55rem;
-  border-left: 1px solid rgba(148, 163, 184, 0.35);
-  font-size: 1.38rem;
+  margin-left: 0.65rem;
+  padding-left: 0.7rem;
+  border-left: 1.5px solid rgba(212, 175, 122, 0.55);
+  font-size: 1.42rem;
   font-weight: 500;
-  color: #bae6fd;
-  letter-spacing: 0.06em;
+  color: #f1e5d1;
+  letter-spacing: 0.08em;
 }
 
-/* Row 2: Title badge + affiliation frame */
+/* Row 2: Champagne-gold title badge + frosted affiliation bar (distinct from link blue) */
 .profile-role-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.9rem;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
 }
 
 .profile-title-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.3rem 0.78rem;
-  font-size: 0.85rem;
+  padding: 0.32rem 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  color: #ffffff;
-  background: linear-gradient(135deg, #0284c7, #2563eb);
-  border: 1px solid rgba(125, 211, 252, 0.4);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
-  letter-spacing: 0.01em;
+  color: #f8e7c9;
+  background: linear-gradient(135deg, rgba(212, 175, 122, 0.24), rgba(180, 138, 78, 0.12));
+  border: 1px solid rgba(212, 175, 122, 0.48);
+  border-radius: 7px;
+  letter-spacing: 0.02em;
 }
 
 .profile-affil-box {
   display: inline-flex;
   align-items: center;
-  padding: 0.3rem 0.82rem;
+  padding: 0.32rem 0.88rem;
   font-size: 0.88rem;
   font-weight: 500;
   color: #e2e8f0;
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(226, 232, 240, 0.14);
+  border-radius: 7px;
 }
 
-/* Row 3: Tagline chips */
+/* Row 3: Editorial identity footer strip */
 .profile-tagline-row {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.34rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.09);
-  border: 1px solid rgba(56, 189, 248, 0.26);
+  gap: 0.65rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .tagline-chip {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: #cbd5e1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .tagline-sep {
-  color: #38bdf8;
-  font-weight: 700;
+  font-size: 0.62rem;
+  color: #d4af7a;
+  opacity: 0.85;
 }
 
 .profile-hero__bio p {
