@@ -28,10 +28,6 @@ title: Lu Bo's Home Page
       <span class="interest-tag">Surgical Procedure Understanding</span>
     </div>
   </div>
-
-  <div class="profile-hero__photo">
-    <img src="/public/image/profile-lubo-2018.jpg" alt="Prof. Bo Lu" />
-  </div>
 </section>
 
 <section class="research-highlight">
