@@ -23,15 +23,15 @@ title: Publication
 
 54. Yuan Li, Guanbin Gao, Jing Na, Cheng Hou, and **Bo Lu**<sup>&dagger;</sup>, “*Multimodal Information Fusion-Driven Precision Localization and Task Automation for Semi-Autonomous ***,*" IEEE Transactions on Industrial Informatics, 2026. (To be submitted)
 
-53. **Bo Lu**, Tiancheng Zhou, et al., “*LAPA: Learning-Augmented and Policy-Adaptive Visuomotor Framework for Image-Guided Autonomous Robotic *****,*” IEEE Transactions on Robotics, 2026. (To be submitted)
+53. **Bo Lu**, Tiancheng Zhou, et al., “*LAPA: Learning-Augmented and Policy-Adaptive Visuomotor Framework for Image-Guided Autonomous Robotic *****,*” IEEE Transactions on Robotics, 2026. (Under Review)
 
-52. **Bo Lu**, Lei Li, et al., "*VAS-Diffuser: Vision-Anatomy-State Guided Diffusion for Guidewire Tip Trajectory Prediction in Robot-Assisted Endovascular Navigation,*" Biomimetic Intelligence and Robotics, 2026. (Under Review)
+52. **Bo Lu**, Lei Li, et al., "*VAS-Diffuser: Vision-Anatomy-State Guided Diffusion for Guidewire Tip Trajectory Prediction in Robot-Assisted Endovascular Navigation,*" Biomimetic Intelligence and Robotics, 2026. (Major Review)
 
 51. Ziyi Wang, Wai Yu Mak, Qi Dou, **Bo Lu**, and Yunhui Liu, “*Adaptive Class-to-Pixel Learning for Weakly Supervised Surgical Instrument Segmentation from Image-Level Labels,*” IEEE Transactions on Medical Imaging, 2026. (Major Revision)
 
 50. Yunfei Wang, Jiankun Zhai, Ziqin Shen, Jiajun Li, Yiyang Li, Yang Zhou, Jie Zhao, **Bo Lu**<sup>&dagger;</sup>, He Zhang, "*TIRAM: Tactile-Image Regulation and Anatomical Mapping for a Hierarchical Navigation Framework in Retinal Intervention,*" IEEE Transactions on Industrial Informatics, 2026. (Major Revision)
 
-49. Bin Li<sup>\*</sup>, Ziyi Wang<sup>\*</sup>, **Bo Lu**<sup>\*</sup>, Jiahao Wu, Yiang Lu, Fangxun Zhong, Tak Hong Cheung, Qi Dou, and Yunhui Liu, "*AI-Empowered Cooperative One-Surgeon-Four-Arm Robotic System for Solo-Hysterectomy,*" Nature Communications, 2026. (Major Revision)
+49. Bin Li<sup>\*</sup>, Ziyi Wang<sup>\*</sup>, **Bo Lu**<sup>\*</sup>, Jiahao Wu, Yiang Lu, Fangxun Zhong, Tak Hong Cheung, Qi Dou, and Yunhui Liu, "*AI-Empowered Cooperative One-Surgeon-Four-Arm Robotic System for Solo-Hysterectomy,*" Nature Communications, 2026. (Minor Revision)
 
 48. Tianliang Yao, Dong Liu, Tao Liu, **Bo Lu**, Yixuan Yuan, Lakmal Seneviratne, Kaspar Althoefer, Jian Dai, Peng Qi, "*Hierarchical Learning Framework for Task-Level Autonomous Intraoperative Image-Guided Robotic Catheterization with In-Vivo Validation,*" IEEE Transactions on Robotics, 2026. (Accepted)
 
