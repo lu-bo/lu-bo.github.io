@@ -3,7 +3,7 @@ layout: aboutme
 title: Lu Bo's Home Page
 ---
 
-<section class="profile-hero">
+<section class="profile-hero">ß
   <div class="profile-hero__info">
     <div class="profile-banner">
       <div class="profile-banner__eyebrow">Faculty Profile · Soochow University</div>
@@ -14,7 +14,7 @@ title: Lu Bo's Home Page
 
       <div class="profile-role-row">
         <span class="profile-title-badge">Full Professor</span>
-        <span class="profile-affil-box">Robotics and Micro-system Center, Soochow University</span>
+        <span class="profile-affil-box">School of Mechanical and Electriccal Engineering, Robotics and Micro-system Center, Soochow University</span>
       </div>
 
       <div class="profile-tagline-row" aria-label="Identity">
